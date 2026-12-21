@@ -17,6 +17,10 @@ last_updated: "2026-12-21"
 - `_source/menu.json`: GNB 파싱 결과(원본 HTML이 쁘띠 메뉴에서 `</li>`가 빠져 있어 아래 트리로 보정)
 - `_source/main.png`, `_source/sub.png`: 원본 메인·서브(n22) 화면 캡처
 
+## 원본에서도 깨진 이미지
+
+CSS·HTML이 참조하지만 원본 서버가 404 오류 페이지를 돌려주는 11개는 받지 않았다: `assets/popup/pop_210113.jpg`, `assets/new/error_logo.png`, `assets/new/error_bg.jpg`, `assets/new/images/f23.jpg`, `assets/new/subimg/n62.jpg`, `assets/new/subimg/n49.jpg`, `assets/new/subimg/n21.jpg`, `assets/new/subimg/n43.jpg`, `assets/new/subimg/n45_imgt3.jpg`, `assets/new/img/require.gif`, `assets/bbs/images/sub_title_bg.gif`. 원본 화면에서도 보이지 않으므로 새 사이트에서도 쓰지 않는다.
+
 ## 병원 정보 (모든 페이지 푸터·상담 영역)
 
 | 항목 | 값 |
