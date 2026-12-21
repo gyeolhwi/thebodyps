@@ -163,16 +163,52 @@ function subHero() {
   </ul></div></nav>`;
 }
 
-// 원본 서브 페이지 하단 공통 BEFORE & AFTER (assets/new/main_bna/a1~a5.jpg)
+// 원본 서브·메인 공통 BEFORE & AFTER: 수술항목 탭 5개, 카테고리별 기본 탭 (원본 baData 그대로)
+const BA = [
+  ['ba_breast', '가슴', '가슴성형', [['a1', '모티바 L 335cc / R 315cc'], ['a2', '모티바 L 425cc / R 425cc'], ['a3', '모티바 L 295cc / R 295cc'], ['a4', '모티바 L 265cc / R 265cc'], ['a5', '모티바 L 275cc / R 295cc']]],
+  ['ba_breast2', '고난이도가슴', '고난이도가슴성형', [['b1', '모티바 355cc + 유륜거상'], ['b2', '모티바 340cc + 유륜거상'], ['b3', '유륜거상'], ['b4', '모티바 L245cc / R285cc + 수직거상'], ['b5', '모티바 335cc + 유륜거상']]],
+  ['ba_eye', '눈', '눈성형', [['c1', '앞트임 + 절개눈매교정'], ['c2', '눈썹하거상술 + 하안검'], ['c3', '매몰 + 눈썹하거상술 + 하안검'], ['c4', '매몰 + 비절개눈매교정'], ['c5', '매몰 + 앞트임 + 뒷트임 + 밑트임']]],
+  ['ba_nose', '코', '코성형', [['e1', '비중격연장술+코끝귀연골이식+코끝연골묶기+실리콘삽입'], ['e2', '비중격연장술+코끝귀연골이식+코끝연골묶기+실리콘삽입'], ['e3', '매부리정리+비중격연장술+코끝연골이식+코끝연골묶기+실리콘 삽입'], ['e4', '개방형 코수술'], ['e5', '휜코교정+매부리정리+바깥절골+비중격연장술+코끝연골묶기']]],
+  ['ba_face', '얼굴', '얼굴성형', [['d1', '얼굴전체지방이식'], ['d2', '얼굴전체지방이식'], ['d3', '얼굴전체지방이식'], ['d4', '얼굴전체지방이식'], ['d5', '얼굴전체지방이식']]],
+];
+const BA_DEFAULT = { '고난도 가슴': 'ba_breast2', '눈': 'ba_eye', '코': 'ba_nose', '동안/리프팅': 'ba_face', '쁘띠': 'ba_face' };
+
 function beforeAfter() {
+  const trail = findTrail();
+  const top = trail ? trail[0][0] : (HIDDEN[page] || [])[0];
+  const def = BA_DEFAULT[top] || 'ba_breast';
   return `
   <section class="ba section soft" aria-labelledby="ba-title">
     <div class="wrap">
-      <div class="sec-head"><div><p class="eyebrow">Before &amp; After</p><h2 class="sec-title" id="ba-title">더바디 전후사진</h2></div>
+      <div class="sec-head"><div><p class="eyebrow">Before &amp; After</p><h2 class="sec-title" id="ba-title">BEFORE &amp; AFTER</h2></div>
         <a class="more" href="board_bna.html">더 많은 전후사진 보기</a></div>
-      <ul class="ba-list">${[1, 2, 3, 4, 5].map(i => `<li><img src="assets/new/main_bna/a${i}.jpg" alt="더바디 가슴성형 전후 사진 ${i}" loading="lazy"></li>`).join('')}</ul>
+      <div class="ba-tabs" role="tablist" aria-label="수술항목">${BA.map(([k, n]) => `<button type="button" role="tab" data-cat="${k}" aria-selected="${k === def}">${n}</button>`).join('')}</div>
+      <div class="ba-body">
+        <figure class="ba-main"><img alt="" width="600" height="400"><figcaption><span>수술항목</span><b class="ba-desc"></b></figcaption></figure>
+        <div class="ba-side"><p class="ba-sub"></p><ul class="ba-thumbs"></ul></div>
+      </div>
+      <p class="ba-notice">수술 후 출혈, 감염, 염증 등 일반적으로 발생할 수 있는 합병증은 개인에 따라 정도의 차이가 있으므로 주의가 필요합니다.</p>
     </div>
   </section>`;
+}
+
+function initBA(root) {
+  const main = root.querySelector('.ba-main img'), desc = root.querySelector('.ba-desc');
+  const sub = root.querySelector('.ba-sub'), thumbs = root.querySelector('.ba-thumbs');
+  const pick = (cases, i) => {
+    main.src = `assets/new/main_bna/${cases[i][0]}.jpg`; main.alt = `전후사진 ${cases[i][1]}`; desc.textContent = cases[i][1];
+    thumbs.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  };
+  const open = key => {
+    const [, , label, cases] = BA.find(b => b[0] === key);
+    root.querySelectorAll('.ba-tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.cat === key));
+    sub.textContent = `다른 ${label} 전후 케이스`;
+    thumbs.innerHTML = cases.map(([f, d], i) => `<li><button type="button" aria-label="케이스${i + 1} ${esc(d)}"><img src="assets/new/main_bna/${f}.jpg" alt="" loading="lazy"></button></li>`).join('');
+    thumbs.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => pick(cases, i)));
+    pick(cases, 0);
+  };
+  root.querySelectorAll('.ba-tabs button').forEach(b => b.addEventListener('click', () => open(b.dataset.cat)));
+  open(root.querySelector('.ba-tabs [aria-selected="true"]').dataset.cat);
 }
 
 function quick() {
@@ -254,6 +290,8 @@ function mount() {
       main.insertAdjacentHTML('afterbegin', subHero());
       if (!main.hasAttribute('data-no-ba')) main.insertAdjacentHTML('beforeend', beforeAfter());
     }
+    main.querySelectorAll('[data-ba]').forEach(el => { el.outerHTML = beforeAfter(); });
+    main.querySelectorAll('.ba').forEach(initBA);
   }
 
   const btn = document.querySelector('.hd-menu');
