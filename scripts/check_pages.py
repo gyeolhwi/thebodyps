@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""리뉴얼 페이지 누락 검사: 원본 manifest의 이미지·영상이 새 페이지에 모두 있는지, 상대 링크가 깨지지 않았는지 본다.
+"""리뉴얼 페이지 누락 검사: 원본 manifest의 이미지·영상·부작용 고지가 새 페이지에 모두 있는지, 상대 링크가 깨지지 않았는지 본다.
 
 사용: python3 scripts/check_pages.py            # 전체 페이지
       python3 scripts/check_pages.py n22 n22b   # 지정 페이지
@@ -46,6 +46,9 @@ def check(key, manifest):
         vid = video_id(src)
         if vid and vid not in body:
             errs.append(f'{key}: 원본 영상 누락 {src}')
+    bjy = info.get('bjy')
+    if bjy and html.escape(bjy, quote=False) not in body and bjy not in body:
+        errs.append(f'{key}: 원본 부작용 고지(.bjy) 누락 "{bjy[:30]}…"')
     for ref in re.findall(r'(?:src|href|srcset)="([^"]+)"', body):
         ref = html.unescape(ref).split('#')[0].split('?')[0].split(' ')[0]
         if not ref or re.match(r'^(https?:|//|tel:|mailto:|data:|javascript:)', ref):

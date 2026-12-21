@@ -289,3 +289,7 @@ h1, h2, h3, h4, p, dl, dd { margin: 0; }
   .selfie-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .map-in { grid-template-columns: 1fr; }
 }
+
+/* 의료광고 부작용 고지 (원본 .bjy 문구) */
+.bjy { width: min(var(--content), 100% - 40px); margin: 32px auto 0; padding: 16px 20px; border-radius: 10px; background: var(--bg-soft); color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+.content .bjy { width: auto; margin: 32px 20px 0; }
