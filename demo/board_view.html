@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>병원둘러보기 | 더바디성형외과</title>
+  <meta name="description" content="부산 서면 더바디성형외과 시설 소개">
+  <link rel="icon" href="assets/new/images/favicon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+.board-head { text-align: center; margin-bottom: 32px; }
+    .board-head h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.03em; line-height: 1.35; }
+    .board-head p { color: var(--muted); margin-top: 10px; }
+    .cate { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 32px; }
+    .cate a { display: block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted); }
+    .cate a:hover { border-color: var(--brand-soft); color: var(--ink); }
+    .cate a[aria-current] { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 40px; }
+    .pager a, .pager strong { min-width: 36px; height: 36px; padding: 0 10px; display: grid; place-items: center; border-radius: 10px; font-size: 14px; border: 1px solid var(--line); }
+    .pager strong { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pager a:hover { border-color: var(--brand); color: var(--brand); }
+    .total { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+
+    .floor { padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--hd-h) + 60px); }
+    .floor-head { margin-bottom: 24px; }
+    .floor-head h3 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; }
+    .floor-head h3 span { color: var(--brand-soft); font-weight: 600; font-size: .7em; letter-spacing: 0; }
+    .floor-head p { color: var(--muted); margin-top: 8px; }
+    .floor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .floor-grid figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; background: var(--bg-soft); }
+    .floor-grid img { width: 100%; height: 100%; object-fit: cover; }
+    .floor-grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 18px 14px; color: #fff; font-weight: 600; background: linear-gradient(180deg, transparent, rgba(0,0,0,.6)); }
+    @media (max-width: 768px) { .floor-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="board_view">
+  <div id="site-header"></div>
+  <main class="sub">
+    <h1 class="sr-only">더바디성형외과 시설</h1>
+    <p class="sr-only">부산 서면 더바디성형외과 시설 소개</p>
+    <section class="board">
+      <div class="board-head"><h2>병원 둘러보기</h2><p>편안한 진료 환경과 효율적인 공간 구성으로<br>내원부터 회복까지 만족스러운 의료 서비스를 제공합니다.</p></div>
+      <ul class="cate"><li><a href="#floor-4">4층</a></li><li><a href="#floor-5">5층</a></li><li><a href="#floor-6">6층</a></li><li><a href="#floor-7">7층</a></li></ul>
+      <section class="floor" id="floor-4">
+        <div class="floor-head"><h3>4층 <span>| Recovery &amp; Care Center</span></h3><p>VIP 회복실과 관리실을 갖춘 공간으로<br>시술 및 수술 후 편안한 회복과 전문 케어를 제공합니다.</p></div>
+        <ul class="floor-grid">
+            <li><figure><img src="assets/new/data/file/view/1893434626_2xzFik3U_47530a80187b8f3e246891b607c4e65a85b1e93d.png" alt="4층 로비" loading="lazy"><figcaption>4층 로비</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_iLj5uHPq_a1c2863ce12b0c6bb6f600c53373020f88675fe3.png" alt="4층 로비" loading="lazy"><figcaption>4층 로비</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_zie9hQVT_d231a31c783b94610657f893d3d3d04b3ee7ac2b.png" alt="회복실" loading="lazy"><figcaption>회복실</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_ylKt5aSp_286143e4bfdbd1eb3da37c691c999c645ba34f85.png" alt="VIP 회복실" loading="lazy"><figcaption>VIP 회복실</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_zX4k7DeE_650f4ddd4b6084144e2a0ef53fdea06565f5049f.png" alt="쿨스컬프팅" loading="lazy"><figcaption>쿨스컬프팅</figcaption></figure></li>
+        </ul>
+      </section>
+      <section class="floor" id="floor-5">
+        <div class="floor-head"><h3>5층 <span>| Operation Center</span></h3><p>수술실과 마취회복실을 갖추고<br>안전하고 체계적인 수술 환경을 제공합니다.</p></div>
+        <ul class="floor-grid">
+            <li><figure><img src="assets/new/data/file/view/1893434626_JmeQvPIL_5453d258f2f2b23d274cdec95edf16da062b02c4.png" alt="수술실" loading="lazy"><figcaption>수술실</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_GjRreqYC_2bec8a7e21d7ac95dce33b85d64a0bd37c986efc.png" alt="수술실" loading="lazy"><figcaption>수술실</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_uhaP45eB_60e95075bf3c84e7fd2730d08d8f7633a6c2db87.png" alt="마취 회복실" loading="lazy"><figcaption>마취 회복실</figcaption></figure></li>
+        </ul>
+      </section>
+      <section class="floor" id="floor-6">
+        <div class="floor-head"><h3>6층 <span>| Treatment Center</span></h3><p>정확한 진료를 위한 공간으로 처치실과 원장실에서<br>진료부터 경과 확인까지 세심한 의료 서비스를 제공합니다.</p></div>
+        <ul class="floor-grid">
+            <li><figure><img src="assets/new/data/file/view/1893434626_dbcpf8Dn_a6f5dac8b576462492654dff1ed142f89cc9520e.png" alt="원장실" loading="lazy"><figcaption>원장실</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_LFDaQlvM_d678a2f2eb5775e3ddb723f231ad1050447ae038.png" alt="처치실" loading="lazy"><figcaption>처치실</figcaption></figure></li>
+        </ul>
+      </section>
+      <section class="floor" id="floor-7">
+        <div class="floor-head"><h3>7층 <span>| Consultation Center</span></h3><p>전용 시술실과 상담실을 통해<br>개인 맞춤 상담과 다양한 쁘띠시술을 편안하게 제공합니다.</p></div>
+        <ul class="floor-grid">
+            <li><figure><img src="assets/new/data/file/view/1893434626_2eSLAjIs_cf2dce16dc77f68680002e225359e2e8cb76f07f.png" alt="로비" loading="lazy"><figcaption>로비</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_3x2SzMQC_27a39135b905c74f15160ad6403ba4920dbc4965.png" alt="상담실" loading="lazy"><figcaption>상담실</figcaption></figure></li>
+            <li><figure><img src="assets/new/data/file/view/1893434626_ftoKd3zI_5e56756f58251f4dd6fbb387a3c42fed0a57c357.png" alt="상담실" loading="lazy"><figcaption>상담실</figcaption></figure></li>
+        </ul>
+      </section>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/common.js"></script>
+</body>
+</html>
